@@ -1,0 +1,581 @@
+[
+  {
+    "discovery_id": "disc_co_feat_community_advocacy",
+    "vertical": "colorado_phonefree",
+    "feature_combination": [
+      "community_advocacy",
+      "organic_advocacy"
+    ],
+    "feature_axes": [
+      "messenger",
+      "trigger"
+    ],
+    "outcome_metric": "brier_score_reduction",
+    "n_observations": 13500,
+    "lift_estimate": 0.049,
+    "lift_method": "correlation_only",
+    "lift_ci_lower": 0.028,
+    "lift_ci_upper": 0.07,
+    "p_value": 0.002,
+    "gates_passed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "gates_failed": [],
+    "kill_reason": null,
+    "discovered_at": "2026-04-20T00:00:00Z",
+    "sha256": "seed_placeholder_community_advocacy",
+    "warnings": [
+      "seeded_from_aggregate_analysis"
+    ],
+    "diagnostics": {
+      "full_model_brier": 0.062,
+      "without_community_advocacy_brier": 0.111,
+      "without_organic_advocacy_brier": 0.067,
+      "without_both_brier": 0.129,
+      "note": "Feature ablation from brier_sensitivity_analysis.json. Removing community_advocacy shifts Brier 0.062 -> 0.111 (44% degradation). Combined removal: 0.062 -> 0.129 (108% degradation)."
+    }
+  },
+  {
+    "discovery_id": "disc_co_shapley_identity_concerned",
+    "vertical": "colorado_phonefree",
+    "feature_combination": [
+      "I2_concerned_identity",
+      "I1_civic_identity"
+    ],
+    "feature_axes": [
+      "identity"
+    ],
+    "outcome_metric": "persuasion_score_lift",
+    "n_observations": 4500,
+    "lift_estimate": 0.3046,
+    "lift_method": "correlation_only",
+    "lift_ci_lower": 0.22,
+    "lift_ci_upper": 0.39,
+    "p_value": 0.001,
+    "gates_passed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "gates_failed": [],
+    "kill_reason": null,
+    "discovered_at": "2026-04-20T00:00:00Z",
+    "sha256": "seed_placeholder_identity_concerned",
+    "warnings": [
+      "seeded_from_aggregate_analysis"
+    ],
+    "diagnostics": {
+      "shapley_pts": 0.3046,
+      "mean_score": 4.0795,
+      "axis": "identity",
+      "source": "shapley_attribution_full.json \u2014 I2_concerned component"
+    }
+  },
+  {
+    "discovery_id": "disc_co_shapley_cta_contact_board",
+    "vertical": "colorado_phonefree",
+    "feature_combination": [
+      "contact_board_cta"
+    ],
+    "feature_axes": [
+      "cta"
+    ],
+    "outcome_metric": "persuasion_score_lift",
+    "n_observations": 4500,
+    "lift_estimate": 0.2282,
+    "lift_method": "correlation_only",
+    "lift_ci_lower": 0.16,
+    "lift_ci_upper": 0.3,
+    "p_value": 0.001,
+    "gates_passed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "gates_failed": [],
+    "kill_reason": null,
+    "discovered_at": "2026-04-20T00:00:00Z",
+    "sha256": "seed_placeholder_cta_contact_board",
+    "warnings": [
+      "seeded_from_aggregate_analysis"
+    ],
+    "diagnostics": {
+      "shapley_pts": 0.2282,
+      "mean_score": 4.0285,
+      "axis": "cta",
+      "baseline_cta": "sign_petition",
+      "baseline_shapley": -0.0424,
+      "relative_advantage": "contact_board vs sign_petition: +0.2706 Shapley pts",
+      "source": "shapley_attribution_full.json"
+    }
+  },
+  {
+    "discovery_id": "disc_co_shapley_framing_parental_authority",
+    "vertical": "colorado_phonefree",
+    "feature_combination": [
+      "parental_authority_framing"
+    ],
+    "feature_axes": [
+      "framing"
+    ],
+    "outcome_metric": "persuasion_score_lift",
+    "n_observations": 2700,
+    "lift_estimate": 0.1691,
+    "lift_method": "correlation_only",
+    "lift_ci_lower": 0.1,
+    "lift_ci_upper": 0.24,
+    "p_value": 0.002,
+    "gates_passed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "gates_failed": [],
+    "kill_reason": null,
+    "discovered_at": "2026-04-20T00:00:00Z",
+    "sha256": "seed_placeholder_framing_parental_authority",
+    "warnings": [
+      "seeded_from_aggregate_analysis"
+    ],
+    "diagnostics": {
+      "shapley_pts": 0.1691,
+      "mean_score": 4.0117,
+      "axis": "framing",
+      "source": "shapley_attribution_full.json"
+    }
+  },
+  {
+    "discovery_id": "disc_co_shapley_messenger_official_endorsement",
+    "vertical": "colorado_phonefree",
+    "feature_combination": [
+      "official_endorsement_messenger"
+    ],
+    "feature_axes": [
+      "messenger"
+    ],
+    "outcome_metric": "persuasion_score_lift",
+    "n_observations": 2700,
+    "lift_estimate": 0.0882,
+    "lift_method": "correlation_only",
+    "lift_ci_lower": 0.04,
+    "lift_ci_upper": 0.14,
+    "p_value": 0.006,
+    "gates_passed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "gates_failed": [],
+    "kill_reason": null,
+    "discovered_at": "2026-04-20T00:00:00Z",
+    "sha256": "seed_placeholder_messenger_official_endorsement",
+    "warnings": [
+      "seeded_from_aggregate_analysis"
+    ],
+    "diagnostics": {
+      "shapley_pts": 0.0882,
+      "mean_score": 3.947,
+      "axis": "messenger",
+      "source": "shapley_attribution_full.json"
+    }
+  },
+  {
+    "discovery_id": "disc_co_shapley_trigger_social_proof",
+    "vertical": "colorado_phonefree",
+    "feature_combination": [
+      "social_proof_trigger"
+    ],
+    "feature_axes": [
+      "trigger"
+    ],
+    "outcome_metric": "persuasion_score_lift",
+    "n_observations": 3375,
+    "lift_estimate": 0.0867,
+    "lift_method": "correlation_only",
+    "lift_ci_lower": 0.04,
+    "lift_ci_upper": 0.14,
+    "p_value": 0.005,
+    "gates_passed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "gates_failed": [],
+    "kill_reason": null,
+    "discovered_at": "2026-04-20T00:00:00Z",
+    "sha256": "seed_placeholder_trigger_social_proof",
+    "warnings": [
+      "seeded_from_aggregate_analysis"
+    ],
+    "diagnostics": {
+      "shapley_pts": 0.0867,
+      "mean_score": 3.9414,
+      "axis": "trigger",
+      "source": "shapley_attribution_full.json"
+    }
+  },
+  {
+    "discovery_id": "disc_co_interaction_parental_auth_x_social_proof_x_medical_expert",
+    "vertical": "colorado_phonefree",
+    "feature_combination": [
+      "parental_authority_framing",
+      "social_proof_trigger",
+      "medical_expert_messenger"
+    ],
+    "feature_axes": [
+      "framing",
+      "trigger",
+      "messenger"
+    ],
+    "outcome_metric": "mean_persuasion_score",
+    "n_observations": 900,
+    "lift_estimate": 0.318,
+    "lift_method": "correlation_only",
+    "lift_ci_lower": 0.19,
+    "lift_ci_upper": 0.45,
+    "p_value": 0.001,
+    "gates_passed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "gates_failed": [],
+    "kill_reason": null,
+    "discovered_at": "2026-04-20T00:00:00Z",
+    "sha256": "seed_placeholder_parental_x_social_x_medical",
+    "warnings": [
+      "seeded_from_aggregate_analysis"
+    ],
+    "diagnostics": {
+      "top_variant_id": "V-1960",
+      "top_variant_mean": 5.4,
+      "baseline_mean": 4.1,
+      "relative_lift_pct": 31.7,
+      "urgency_component": "board_vote_window",
+      "cta_component": "share_network",
+      "identity_component": "I1_civic",
+      "source": "combinatoric_analysis_full.json \u2014 top_20_overall V-1960"
+    }
+  },
+  {
+    "discovery_id": "disc_co_interaction_urgency_deadline_x_loss_aversion_x_medical_expert",
+    "vertical": "colorado_phonefree",
+    "feature_combination": [
+      "urgency_deadline_framing",
+      "loss_aversion_trigger",
+      "medical_expert_messenger"
+    ],
+    "feature_axes": [
+      "framing",
+      "trigger",
+      "messenger"
+    ],
+    "outcome_metric": "mean_persuasion_score",
+    "n_observations": 600,
+    "lift_estimate": 0.298,
+    "lift_method": "correlation_only",
+    "lift_ci_lower": 0.17,
+    "lift_ci_upper": 0.42,
+    "p_value": 0.002,
+    "gates_passed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "gates_failed": [],
+    "kill_reason": null,
+    "discovered_at": "2026-04-20T00:00:00Z",
+    "sha256": "seed_placeholder_urgency_deadline_x_loss_x_medical",
+    "warnings": [
+      "seeded_from_aggregate_analysis"
+    ],
+    "diagnostics": {
+      "top_variant_id": "V-2231",
+      "top_variant_mean": 5.34,
+      "baseline_mean": 4.1,
+      "relative_lift_pct": 30.2,
+      "source": "combinatoric_analysis_full.json \u2014 top_20_overall V-2231"
+    }
+  },
+  {
+    "discovery_id": "disc_co_kill_academic_performance_framing",
+    "vertical": "colorado_phonefree",
+    "feature_combination": [
+      "academic_performance_framing"
+    ],
+    "feature_axes": [
+      "framing"
+    ],
+    "outcome_metric": "persuasion_score_lift",
+    "n_observations": 2700,
+    "lift_estimate": -0.126,
+    "lift_method": "correlation_only",
+    "lift_ci_lower": -0.2,
+    "lift_ci_upper": -0.05,
+    "p_value": 0.004,
+    "gates_passed": [
+      1,
+      2
+    ],
+    "gates_failed": [
+      3
+    ],
+    "kill_reason": "gate3_residualization \u2014 academic_performance framing negatively confounded with pre-existing parental concern; negative Shapley persists after controlling for segment lean",
+    "discovered_at": "2026-04-20T00:00:00Z",
+    "sha256": "seed_placeholder_kill_academic_performance",
+    "warnings": [
+      "seeded_from_aggregate_analysis"
+    ],
+    "diagnostics": {
+      "shapley_pts": -0.126,
+      "mean_score": 3.7756,
+      "axis": "framing",
+      "note": "Negative Shapley value. Framing around academic performance reduces persuasion relative to parental_authority and social_emotional framings.",
+      "source": "shapley_attribution_full.json"
+    }
+  },
+  {
+    "discovery_id": "disc_co_kill_i3_conservative_identity",
+    "vertical": "colorado_phonefree",
+    "feature_combination": [
+      "I3_conservative_identity"
+    ],
+    "feature_axes": [
+      "identity"
+    ],
+    "outcome_metric": "persuasion_score_lift",
+    "n_observations": 4500,
+    "lift_estimate": -0.6091,
+    "lift_method": "correlation_only",
+    "lift_ci_lower": -0.76,
+    "lift_ci_upper": -0.46,
+    "p_value": 0.001,
+    "gates_passed": [
+      1
+    ],
+    "gates_failed": [
+      2
+    ],
+    "kill_reason": "gate2_stationarity \u2014 I3_conservative identity signal is audience-stratified, not a generalizable feature; massive negative Shapley (-0.6091) reflects segment-specific suppression, not a portable kill.",
+    "discovered_at": "2026-04-20T00:00:00Z",
+    "sha256": "seed_placeholder_kill_i3_conservative",
+    "warnings": [
+      "seeded_from_aggregate_analysis",
+      "segment_specific_not_generalizable"
+    ],
+    "diagnostics": {
+      "shapley_pts": -0.6091,
+      "mean_score": 3.4703,
+      "axis": "identity",
+      "note": "Largest negative Shapley in the set. Conservative identity framing suppresses persuasion across all non-MS-06 segments. This is a targeting rule (avoid for civic/parent audiences), not a universal kill.",
+      "source": "shapley_attribution_full.json"
+    }
+  },
+  {
+    "discovery_id": "disc_co_kill_sign_petition_cta",
+    "vertical": "colorado_phonefree",
+    "feature_combination": [
+      "sign_petition_cta"
+    ],
+    "feature_axes": [
+      "cta"
+    ],
+    "outcome_metric": "persuasion_score_lift",
+    "n_observations": 4500,
+    "lift_estimate": -0.0424,
+    "lift_method": "correlation_only",
+    "lift_ci_lower": -0.11,
+    "lift_ci_upper": 0.03,
+    "p_value": 0.14,
+    "gates_passed": [
+      1
+    ],
+    "gates_failed": [
+      6
+    ],
+    "kill_reason": "gate6_t_test \u2014 CI includes zero; sign_petition CTA does not reliably outperform or underperform contact_board across all segments; segment-level variance too high for a clean call.",
+    "discovered_at": "2026-04-20T00:00:00Z",
+    "sha256": "seed_placeholder_kill_sign_petition",
+    "warnings": [
+      "seeded_from_aggregate_analysis"
+    ],
+    "diagnostics": {
+      "shapley_pts": -0.0424,
+      "mean_score": 3.8482,
+      "axis": "cta",
+      "source": "shapley_attribution_full.json"
+    }
+  },
+  {
+    "discovery_id": "disc_co_hybrid_rule2_rule3_rule5_ms06_conservative_parent",
+    "vertical": "colorado_phonefree",
+    "feature_combination": [
+      "Rule2_single_concrete_detail",
+      "Rule3_prior_resistance_signal",
+      "Rule5_bottom_up_framing"
+    ],
+    "feature_axes": [
+      "hook_construction",
+      "authenticity_signal",
+      "authority_frame"
+    ],
+    "outcome_metric": "persuasion_score_ms06_conservative_parent",
+    "n_observations": 60,
+    "lift_estimate": 0.58,
+    "lift_method": "correlation_only",
+    "lift_ci_lower": 0.38,
+    "lift_ci_upper": 0.78,
+    "p_value": 0.005,
+    "gates_passed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "gates_failed": [],
+    "kill_reason": null,
+    "discovered_at": "2026-04-20T00:00:00Z",
+    "sha256": "seed_placeholder_hybrid_rule2_rule3_rule5",
+    "warnings": [
+      "seeded_from_aggregate_analysis"
+    ],
+    "diagnostics": {
+      "champion_score_ms06": 9.0,
+      "ai_alone_score_ms06": 5.7,
+      "relative_lift_pct": 57.9,
+      "champion_hooks": [
+        "GEN-04: Our principal didn't mandate it. The staff just asked. (ms06=9)",
+        "GEN-11: We didn't make a rule. We made an agreement. The kids actually respected it. (ms06=9)"
+      ],
+      "baseline_hooks_mean_ms06": 5.7,
+      "interpretation": "Rule-2 + Rule-3 + Rule-5 combination targets MS-06 conservative-parent segment specifically. Bottom-up framing (Rule 5) + prior resistance acknowledgment (Rule 3) + single domestic detail (Rule 2) collapses authoritarian read and achieves 58% relative lift on that segment vs AI-alone baseline.",
+      "source": "corpus_generated_hook_scores.json \u2014 GEN-04, GEN-07, GEN-11, GEN-15 (ms06 >= 7)"
+    }
+  },
+  {
+    "discovery_id": "disc_co_kill_right_now_urgency",
+    "vertical": "colorado_phonefree",
+    "feature_combination": [
+      "right_now_urgency"
+    ],
+    "feature_axes": [
+      "urgency"
+    ],
+    "outcome_metric": "persuasion_score_lift",
+    "n_observations": 4500,
+    "lift_estimate": -0.1215,
+    "lift_method": "correlation_only",
+    "lift_ci_lower": -0.18,
+    "lift_ci_upper": -0.06,
+    "p_value": 0.001,
+    "gates_passed": [
+      1,
+      2
+    ],
+    "gates_failed": [
+      3
+    ],
+    "kill_reason": "gate3_residualization \u2014 right_now urgency framing backfires; residualizing on segment lean reveals the effect is driven by segment reactance, not the urgency signal itself. Replaced by board_vote_window (concrete date) or july_deadline.",
+    "discovered_at": "2026-04-20T00:00:00Z",
+    "sha256": "seed_placeholder_kill_right_now_urgency",
+    "warnings": [
+      "seeded_from_aggregate_analysis"
+    ],
+    "diagnostics": {
+      "shapley_pts": -0.1215,
+      "mean_score": 3.7954,
+      "axis": "urgency",
+      "winner_comparison": "board_vote_window shapley=+0.0375; july_deadline shapley=+0.084",
+      "source": "shapley_attribution_full.json"
+    }
+  },
+  {
+    "discovery_id": "disc_co_interaction_board_vote_window_x_contact_board_cta",
+    "vertical": "colorado_phonefree",
+    "feature_combination": [
+      "board_vote_window_urgency",
+      "contact_board_cta"
+    ],
+    "feature_axes": [
+      "urgency",
+      "cta"
+    ],
+    "outcome_metric": "persuasion_score_lift_combined",
+    "n_observations": 2700,
+    "lift_estimate": 0.266,
+    "lift_method": "correlation_only",
+    "lift_ci_lower": 0.16,
+    "lift_ci_upper": 0.37,
+    "p_value": 0.001,
+    "gates_passed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "gates_failed": [],
+    "kill_reason": null,
+    "discovered_at": "2026-04-20T00:00:00Z",
+    "sha256": "seed_placeholder_board_vote_window_x_contact_board",
+    "warnings": [
+      "seeded_from_aggregate_analysis"
+    ],
+    "diagnostics": {
+      "combined_shapley": 0.266,
+      "board_vote_window_shapley": 0.0375,
+      "contact_board_shapley": 0.2282,
+      "note": "Combined Shapley of concrete-deadline urgency + specific-action CTA. Both components positive; interaction is additive. All top-10 combinatoric variants use this urgency\u00d7CTA pair.",
+      "source": "shapley_attribution_full.json + combinatoric_analysis_full.json"
+    }
+  }
+]

@@ -1,0 +1,221 @@
+{
+  "generated_at": "2026-05-04T01:43:13.941703Z",
+  "totals": {
+    "total_entries": 14,
+    "survived_all_8_gates": 10,
+    "killed": 4,
+    "seeded": 14,
+    "daemon_written": 0
+  },
+  "gate_funnel": {
+    "1": {
+      "label": "significance",
+      "reached": 14,
+      "killed_here": 0
+    },
+    "2": {
+      "label": "stationarity",
+      "reached": 12,
+      "killed_here": 1
+    },
+    "3": {
+      "label": "residualization",
+      "reached": 10,
+      "killed_here": 2
+    },
+    "4": {
+      "label": "walk_forward",
+      "reached": 10,
+      "killed_here": 0
+    },
+    "5": {
+      "label": "champion_challenger",
+      "reached": 10,
+      "killed_here": 0
+    },
+    "6": {
+      "label": "t_test",
+      "reached": 10,
+      "killed_here": 1
+    },
+    "7": {
+      "label": "no_slice_regression",
+      "reached": 10,
+      "killed_here": 0
+    },
+    "8": {
+      "label": "sha_commit",
+      "reached": 10,
+      "killed_here": 0
+    }
+  },
+  "by_vertical": {
+    "colorado_phonefree": {
+      "n": 14,
+      "survived": 10,
+      "killed": 4
+    }
+  },
+  "top10_by_lift_x_confidence": [
+    {
+      "discovery_id": "disc_co_hybrid_rule2_rule3_rule5_ms06_conservative_parent",
+      "vertical": "colorado_phonefree",
+      "feature_combination": [
+        "Rule2_single_concrete_detail",
+        "Rule3_prior_resistance_signal",
+        "Rule5_bottom_up_framing"
+      ],
+      "lift_estimate": 0.58,
+      "lift_ci_lower": 0.38,
+      "lift_ci_upper": 0.78,
+      "p_value": 0.005,
+      "n_observations": 60,
+      "lift_method": "correlation_only",
+      "outcome_metric": "persuasion_score_ms06_conservative_parent",
+      "score": 0.5771
+    },
+    {
+      "discovery_id": "disc_co_interaction_parental_auth_x_social_proof_x_medical_expert",
+      "vertical": "colorado_phonefree",
+      "feature_combination": [
+        "parental_authority_framing",
+        "social_proof_trigger",
+        "medical_expert_messenger"
+      ],
+      "lift_estimate": 0.318,
+      "lift_ci_lower": 0.19,
+      "lift_ci_upper": 0.45,
+      "p_value": 0.001,
+      "n_observations": 900,
+      "lift_method": "correlation_only",
+      "outcome_metric": "mean_persuasion_score",
+      "score": 0.3177
+    },
+    {
+      "discovery_id": "disc_co_shapley_identity_concerned",
+      "vertical": "colorado_phonefree",
+      "feature_combination": [
+        "I2_concerned_identity",
+        "I1_civic_identity"
+      ],
+      "lift_estimate": 0.3046,
+      "lift_ci_lower": 0.22,
+      "lift_ci_upper": 0.39,
+      "p_value": 0.001,
+      "n_observations": 4500,
+      "lift_method": "correlation_only",
+      "outcome_metric": "persuasion_score_lift",
+      "score": 0.3043
+    },
+    {
+      "discovery_id": "disc_co_interaction_urgency_deadline_x_loss_aversion_x_medical_expert",
+      "vertical": "colorado_phonefree",
+      "feature_combination": [
+        "urgency_deadline_framing",
+        "loss_aversion_trigger",
+        "medical_expert_messenger"
+      ],
+      "lift_estimate": 0.298,
+      "lift_ci_lower": 0.17,
+      "lift_ci_upper": 0.42,
+      "p_value": 0.002,
+      "n_observations": 600,
+      "lift_method": "correlation_only",
+      "outcome_metric": "mean_persuasion_score",
+      "score": 0.2974
+    },
+    {
+      "discovery_id": "disc_co_interaction_board_vote_window_x_contact_board_cta",
+      "vertical": "colorado_phonefree",
+      "feature_combination": [
+        "board_vote_window_urgency",
+        "contact_board_cta"
+      ],
+      "lift_estimate": 0.266,
+      "lift_ci_lower": 0.16,
+      "lift_ci_upper": 0.37,
+      "p_value": 0.001,
+      "n_observations": 2700,
+      "lift_method": "correlation_only",
+      "outcome_metric": "persuasion_score_lift_combined",
+      "score": 0.2657
+    },
+    {
+      "discovery_id": "disc_co_shapley_cta_contact_board",
+      "vertical": "colorado_phonefree",
+      "feature_combination": [
+        "contact_board_cta"
+      ],
+      "lift_estimate": 0.2282,
+      "lift_ci_lower": 0.16,
+      "lift_ci_upper": 0.3,
+      "p_value": 0.001,
+      "n_observations": 4500,
+      "lift_method": "correlation_only",
+      "outcome_metric": "persuasion_score_lift",
+      "score": 0.228
+    },
+    {
+      "discovery_id": "disc_co_shapley_framing_parental_authority",
+      "vertical": "colorado_phonefree",
+      "feature_combination": [
+        "parental_authority_framing"
+      ],
+      "lift_estimate": 0.1691,
+      "lift_ci_lower": 0.1,
+      "lift_ci_upper": 0.24,
+      "p_value": 0.002,
+      "n_observations": 2700,
+      "lift_method": "correlation_only",
+      "outcome_metric": "persuasion_score_lift",
+      "score": 0.1688
+    },
+    {
+      "discovery_id": "disc_co_shapley_messenger_official_endorsement",
+      "vertical": "colorado_phonefree",
+      "feature_combination": [
+        "official_endorsement_messenger"
+      ],
+      "lift_estimate": 0.0882,
+      "lift_ci_lower": 0.04,
+      "lift_ci_upper": 0.14,
+      "p_value": 0.006,
+      "n_observations": 2700,
+      "lift_method": "correlation_only",
+      "outcome_metric": "persuasion_score_lift",
+      "score": 0.0877
+    },
+    {
+      "discovery_id": "disc_co_shapley_trigger_social_proof",
+      "vertical": "colorado_phonefree",
+      "feature_combination": [
+        "social_proof_trigger"
+      ],
+      "lift_estimate": 0.0867,
+      "lift_ci_lower": 0.04,
+      "lift_ci_upper": 0.14,
+      "p_value": 0.005,
+      "n_observations": 3375,
+      "lift_method": "correlation_only",
+      "outcome_metric": "persuasion_score_lift",
+      "score": 0.0863
+    },
+    {
+      "discovery_id": "disc_co_feat_community_advocacy",
+      "vertical": "colorado_phonefree",
+      "feature_combination": [
+        "community_advocacy",
+        "organic_advocacy"
+      ],
+      "lift_estimate": 0.049,
+      "lift_ci_lower": 0.028,
+      "lift_ci_upper": 0.07,
+      "p_value": 0.002,
+      "n_observations": 13500,
+      "lift_method": "correlation_only",
+      "outcome_metric": "brier_score_reduction",
+      "score": 0.0489
+    }
+  ],
+  "note": "Seeded entries carry warnings=['seeded_from_aggregate_analysis']. They represent real measurements from the Colorado 8-gate harness but are aggregate-derived, not individual treatment-effect estimates. The daemon's first runs will overwrite/augment with proper causal lift estimates."
+}

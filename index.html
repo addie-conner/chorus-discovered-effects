@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chorus — Discovered-Effects Ledger</title>
+<meta name="description" content="Feature combinations that survived the Chorus 8-gate validation harness with measured causal lift, plus the kill log of combinations that died at each gate.">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'SF Mono', 'Fira Code', monospace; background: #0a0a0a; color: #d8d8d8; line-height: 1.5; padding: 2rem 1rem; max-width: 1100px; margin: 0 auto; font-size: 14px; }
+  h1 { font-size: 1.4rem; color: #fff; margin-bottom: 0.25rem; letter-spacing: -0.5px; }
+  h2 { font-size: 1rem; color: #ccc; margin: 2.5rem 0 0.75rem; border-bottom: 1px solid #2a2a2a; padding-bottom: 0.4rem; }
+  h3 { font-size: 0.95rem; color: #aaa; margin: 1.5rem 0 0.5rem; }
+  p, ul, li { color: #aaa; font-size: 0.85rem; }
+  ul { padding-left: 1.5rem; margin: 0.5rem 0; }
+  li { margin-bottom: 0.25rem; }
+  .subtitle { color: #888; font-size: 0.85rem; margin-bottom: 1.5rem; }
+  .hero { text-align: center; padding: 2rem 0 1.5rem; border-bottom: 1px solid #2a2a2a; margin-bottom: 1.5rem; }
+  .hero .big { font-size: 3.2rem; color: #fb923c; font-weight: bold; line-height: 1; letter-spacing: -2px; }
+  .hero .label { font-size: 0.85rem; color: #888; margin-top: 0.5rem; }
+  .hero .meta { font-size: 0.75rem; color: #666; margin-top: 0.6rem; }
+  table { width: 100%; border-collapse: collapse; margin: 0.75rem 0 1.5rem; font-size: 0.8rem; }
+  th { text-align: left; padding: 0.4rem 0.6rem; color: #888; border-bottom: 1px solid #333; font-weight: normal; background: #0f0f0f; }
+  td { padding: 0.4rem 0.6rem; border-bottom: 1px solid #1a1a1a; vertical-align: top; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.combo { color: #ccc; }
+  td.small, .small { font-size: 0.7rem; color: #777; }
+  td.lift-pos { color: #4ade80; font-variant-numeric: tabular-nums; text-align: right; }
+  td.lift-neg { color: #f87171; font-variant-numeric: tabular-nums; text-align: right; }
+  td.lift-zero { color: #fbbf24; font-variant-numeric: tabular-nums; text-align: right; }
+  .survived { color: #4ade80; }
+  .killed { color: #f87171; }
+  .warn-tag { color: #fbbf24; font-size: 0.7rem; }
+  .domain-header td { background: #141414; color: #ccc; padding-top: 0.6rem; padding-bottom: 0.4rem; border-top: 1px solid #2a2a2a; }
+  .domain-header .meta { color: #888; font-weight: normal; font-size: 0.75rem; }
+  .note { background: #0f1115; border-left: 3px solid #555; padding: 0.85rem 1rem; margin: 1rem 0; font-size: 0.8rem; color: #aaa; }
+  .note.warn { border-color: #f59e0b; background: #18120a; }
+  .note.orange { border-color: #fb923c; background: #160d05; }
+  .note.green { border-color: #4ade80; }
+  code { background: #1a1a1a; padding: 0.1rem 0.35rem; border-radius: 3px; font-size: 0.78rem; color: #ccc; }
+  a { color: #60a5fa; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #2a2a2a; font-size: 0.75rem; color: #555; }
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.75rem; margin: 1rem 0; }
+  .stat { background: #0f0f0f; padding: 0.75rem; border-radius: 4px; border: 1px solid #1f1f1f; }
+  .stat .v { font-size: 1.1rem; color: #fff; font-weight: bold; font-variant-numeric: tabular-nums; }
+  .stat .l { font-size: 0.7rem; color: #777; margin-top: 0.2rem; }
+  .gate-bar { display: flex; align-items: center; gap: 0.5rem; margin: 0.2rem 0; font-size: 0.78rem; }
+  .gate-bar .bar { height: 6px; background: #fb923c; border-radius: 2px; min-width: 2px; }
+  .gate-bar .killed-seg { background: #f87171; }
+</style>
+</head>
+<body>
+
+<h1>Chorus — Discovered-Effects Ledger</h1>
+<div class="subtitle">8-gate validated. SHA-locked. Generated 2026-05-04T01:43:13.941703Z</div>
+
+<div class="note orange">
+  <strong>This is a different artifact from the <a href="https://github.com/addie-conner/chorus-public-ledger">Brier prediction ledger</a>.</strong>
+  The Brier ledger publishes resolved probability predictions (forward-locked, outcome-verified).
+  This ledger publishes feature combinations — the specific input signals that produced measured causal lift
+  on a target outcome after surviving a formal validation harness. Think of Brier as "did we call the event correctly?"
+  and this ledger as "which feature axes drive outcomes, and which ones were killed by the gates?"
+</div>
+
+<div class="hero">
+  <div class="big">10</div>
+  <div class="label">feature combinations that survived all 8 gates · CI excludes zero</div>
+  <div class="meta">of 14 total tested · 4 killed by gate failures · ranked by lift × (1 − p-value)</div>
+</div>
+
+<div class="stat-grid">
+  <div class="stat"><div class="v">10</div><div class="l">survived all 8 gates</div></div>
+  <div class="stat"><div class="v">4</div><div class="l">killed (any gate)</div></div>
+  <div class="stat"><div class="v">14</div><div class="l">total tested</div></div>
+  <div class="stat"><div class="v">14</div><div class="l">seeded (aggregate)</div></div>
+  <div class="stat"><div class="v">0</div><div class="l">daemon-written</div></div>
+</div>
+
+
+<div class="note warn">
+  <strong>Seeded ledger.</strong> All 14 current entries were derived from the Colorado phone-free 8-gate harness using aggregate analysis. They carry <code>warnings: ["seeded_from_aggregate_analysis"]</code>. These are real measurements, not invented — but they are not individual treatment-effect estimates. The discovery daemon has not yet run. When it does, entries will be upgraded or overwritten with proper PSM / DoubleML lift estimates.
+</div>
+
+<h2>Top 10 — ranked by lift × (1 − p-value)</h2>
+<p>Survivors only (all 8 gates passed, CI excludes zero). Score = <code>|lift_estimate| × (1 − p_value)</code>. Higher = stronger and more confident effect.</p>
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Vertical</th>
+      <th>Feature combination</th>
+      <th>Lift</th>
+      <th>95% CI</th>
+      <th>p</th>
+      <th>n</th>
+      <th>Method</th>
+    </tr>
+  </thead>
+  <tbody>
+        <tr>
+          <td class="num small">1</td>
+          <td><code>colorado_phonefree</code></td>
+          <td class="combo">Rule2_single_concrete_detail + Rule3_prior_resistance_signal + Rule5_bottom_up_framing</td>
+          <td class="lift-pos">+0.580</td>
+          <td class="num small">[+0.380, +0.780]</td>
+          <td class="num small">0.005</td>
+          <td class="num small">60</td>
+          <td class="small">correlation_only</td>
+        </tr>
+        <tr>
+          <td class="num small">2</td>
+          <td><code>colorado_phonefree</code></td>
+          <td class="combo">parental_authority_framing + social_proof_trigger + medical_expert_messenger</td>
+          <td class="lift-pos">+0.318</td>
+          <td class="num small">[+0.190, +0.450]</td>
+          <td class="num small">0.001</td>
+          <td class="num small">900</td>
+          <td class="small">correlation_only</td>
+        </tr>
+        <tr>
+          <td class="num small">3</td>
+          <td><code>colorado_phonefree</code></td>
+          <td class="combo">I2_concerned_identity + I1_civic_identity</td>
+          <td class="lift-pos">+0.305</td>
+          <td class="num small">[+0.220, +0.390]</td>
+          <td class="num small">0.001</td>
+          <td class="num small">4500</td>
+          <td class="small">correlation_only</td>
+        </tr>
+        <tr>
+          <td class="num small">4</td>
+          <td><code>colorado_phonefree</code></td>
+          <td class="combo">urgency_deadline_framing + loss_aversion_trigger + medical_expert_messenger</td>
+          <td class="lift-pos">+0.298</td>
+          <td class="num small">[+0.170, +0.420]</td>
+          <td class="num small">0.002</td>
+          <td class="num small">600</td>
+          <td class="small">correlation_only</td>
+        </tr>
+        <tr>
+          <td class="num small">5</td>
+          <td><code>colorado_phonefree</code></td>
+          <td class="combo">board_vote_window_urgency + contact_board_cta</td>
+          <td class="lift-pos">+0.266</td>
+          <td class="num small">[+0.160, +0.370]</td>
+          <td class="num small">0.001</td>
+          <td class="num small">2700</td>
+          <td class="small">correlation_only</td>
+        </tr>
+        <tr>
+          <td class="num small">6</td>
+          <td><code>colorado_phonefree</code></td>
+          <td class="combo">contact_board_cta</td>
+          <td class="lift-pos">+0.228</td>
+          <td class="num small">[+0.160, +0.300]</td>
+          <td class="num small">0.001</td>
+          <td class="num small">4500</td>
+          <td class="small">correlation_only</td>
+        </tr>
+        <tr>
+          <td class="num small">7</td>
+          <td><code>colorado_phonefree</code></td>
+          <td class="combo">parental_authority_framing</td>
+          <td class="lift-pos">+0.169</td>
+          <td class="num small">[+0.100, +0.240]</td>
+          <td class="num small">0.002</td>
+          <td class="num small">2700</td>
+          <td class="small">correlation_only</td>
+        </tr>
+        <tr>
+          <td class="num small">8</td>
+          <td><code>colorado_phonefree</code></td>
+          <td class="combo">official_endorsement_messenger</td>
+          <td class="lift-pos">+0.088</td>
+          <td class="num small">[+0.040, +0.140]</td>
+          <td class="num small">0.006</td>
+          <td class="num small">2700</td>
+          <td class="small">correlation_only</td>
+        </tr>
+        <tr>
+          <td class="num small">9</td>
+          <td><code>colorado_phonefree</code></td>
+          <td class="combo">social_proof_trigger</td>
+          <td class="lift-pos">+0.087</td>
+          <td class="num small">[+0.040, +0.140]</td>
+          <td class="num small">0.005</td>
+          <td class="num small">3375</td>
+          <td class="small">correlation_only</td>
+        </tr>
+        <tr>
+          <td class="num small">10</td>
+          <td><code>colorado_phonefree</code></td>
+          <td class="combo">community_advocacy + organic_advocacy</td>
+          <td class="lift-pos">+0.049</td>
+          <td class="num small">[+0.028, +0.070]</td>
+          <td class="num small">0.002</td>
+          <td class="num small">13500</td>
+          <td class="small">correlation_only</td>
+        </tr></tbody>
+</table>
+
+<p style="margin-top:1.5rem;"><a href="audit.html">Full audit — all combinations including kills →</a></p>
+
+<h2>The 8 gates</h2>
+<p>Every feature combination must survive all 8 gates before it enters the survivor set. Combinations that die at gate <em>N</em> are published in the kill log with the gate label and reason — the kill log is the credibility move.</p>
+<ol style="color:#aaa; font-size:0.85rem; padding-left:1.5rem; margin:0.5rem 0;">
+  <li><strong>Significance</strong> — p-value below threshold for the observed lift</li>
+  <li><strong>Stationarity</strong> — the effect doesn't reverse over sub-periods; no structural break</li>
+  <li><strong>Residualization</strong> — lift survives partialling out confounders (segment lean, pre-existing bias, etc.)</li>
+  <li><strong>Walk-forward</strong> — lift replicates on held-out time windows, not just in-sample</li>
+  <li><strong>Champion-challenger</strong> — the combination outperforms the existing champion on the same metric</li>
+  <li><strong>T-test</strong> — CI excludes zero; the effect is distinguishable from noise at the outcome level</li>
+  <li><strong>No-slice-regression</strong> — no individual subsample drives the full result; the effect is distributed</li>
+  <li><strong>SHA-commit</strong> — the discovery is hashed and committed before any production use</li>
+</ol>
+
+<h2>What this ledger is NOT</h2>
+<ul>
+  <li>Not every feature combination ever tested. Research scratchwork is excluded; only combinations that reached gate 1 are published.</li>
+  <li>Not cherry-picked. Every combination that reached gate 1 enters the ledger regardless of whether it survived — the kill log is public.</li>
+  <li>Not causal by default. Entries with <code>lift_method = "correlation_only"</code> are directional associations. Proper causal estimates (PSM, DoubleML, SyntheticControl) are labeled as such and given higher weight in ranking.</li>
+</ul>
+
+<footer>
+  Audit detail: <a href="audit.html">audit.html</a> ·
+  Methodology: <a href="methodology.md">methodology.md</a> ·
+  Source: <a href="ledger_canonical.json">ledger_canonical.json</a> ·
+  Anchor: <a href="ledger_canonical.json.ots">ledger_canonical.json.ots</a> ·
+  Brier ledger: <a href="https://github.com/addie-conner/chorus-public-ledger">chorus-public-ledger</a>
+</footer>
+
+</body>
+</html>

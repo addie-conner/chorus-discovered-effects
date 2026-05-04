@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chorus Discovered-Effects — Audit Detail</title>
+<meta name="description" content="Full breakdown of all feature combinations tested, including kills at each gate. The kill log is the credibility move.">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'SF Mono', 'Fira Code', monospace; background: #0a0a0a; color: #d8d8d8; line-height: 1.5; padding: 2rem 1rem; max-width: 1100px; margin: 0 auto; font-size: 14px; }
+  h1 { font-size: 1.4rem; color: #fff; margin-bottom: 0.25rem; letter-spacing: -0.5px; }
+  h2 { font-size: 1rem; color: #ccc; margin: 2.5rem 0 0.75rem; border-bottom: 1px solid #2a2a2a; padding-bottom: 0.4rem; }
+  h3 { font-size: 0.95rem; color: #aaa; margin: 1.5rem 0 0.5rem; }
+  p, ul, li { color: #aaa; font-size: 0.85rem; }
+  ul { padding-left: 1.5rem; margin: 0.5rem 0; }
+  li { margin-bottom: 0.25rem; }
+  .subtitle { color: #888; font-size: 0.85rem; margin-bottom: 1.5rem; }
+  .hero { text-align: center; padding: 2rem 0 1.5rem; border-bottom: 1px solid #2a2a2a; margin-bottom: 1.5rem; }
+  .hero .big { font-size: 3.2rem; color: #fb923c; font-weight: bold; line-height: 1; letter-spacing: -2px; }
+  .hero .label { font-size: 0.85rem; color: #888; margin-top: 0.5rem; }
+  .hero .meta { font-size: 0.75rem; color: #666; margin-top: 0.6rem; }
+  table { width: 100%; border-collapse: collapse; margin: 0.75rem 0 1.5rem; font-size: 0.8rem; }
+  th { text-align: left; padding: 0.4rem 0.6rem; color: #888; border-bottom: 1px solid #333; font-weight: normal; background: #0f0f0f; }
+  td { padding: 0.4rem 0.6rem; border-bottom: 1px solid #1a1a1a; vertical-align: top; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.combo { color: #ccc; }
+  td.small, .small { font-size: 0.7rem; color: #777; }
+  td.lift-pos { color: #4ade80; font-variant-numeric: tabular-nums; text-align: right; }
+  td.lift-neg { color: #f87171; font-variant-numeric: tabular-nums; text-align: right; }
+  td.lift-zero { color: #fbbf24; font-variant-numeric: tabular-nums; text-align: right; }
+  .survived { color: #4ade80; }
+  .killed { color: #f87171; }
+  .warn-tag { color: #fbbf24; font-size: 0.7rem; }
+  .domain-header td { background: #141414; color: #ccc; padding-top: 0.6rem; padding-bottom: 0.4rem; border-top: 1px solid #2a2a2a; }
+  .domain-header .meta { color: #888; font-weight: normal; font-size: 0.75rem; }
+  .note { background: #0f1115; border-left: 3px solid #555; padding: 0.85rem 1rem; margin: 1rem 0; font-size: 0.8rem; color: #aaa; }
+  .note.warn { border-color: #f59e0b; background: #18120a; }
+  .note.orange { border-color: #fb923c; background: #160d05; }
+  .note.green { border-color: #4ade80; }
+  code { background: #1a1a1a; padding: 0.1rem 0.35rem; border-radius: 3px; font-size: 0.78rem; color: #ccc; }
+  a { color: #60a5fa; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #2a2a2a; font-size: 0.75rem; color: #555; }
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.75rem; margin: 1rem 0; }
+  .stat { background: #0f0f0f; padding: 0.75rem; border-radius: 4px; border: 1px solid #1f1f1f; }
+  .stat .v { font-size: 1.1rem; color: #fff; font-weight: bold; font-variant-numeric: tabular-nums; }
+  .stat .l { font-size: 0.7rem; color: #777; margin-top: 0.2rem; }
+  .gate-bar { display: flex; align-items: center; gap: 0.5rem; margin: 0.2rem 0; font-size: 0.78rem; }
+  .gate-bar .bar { height: 6px; background: #fb923c; border-radius: 2px; min-width: 2px; }
+  .gate-bar .killed-seg { background: #f87171; }
+</style>
+</head>
+<body>
+
+<h1>Audit Detail — Discovered Effects</h1>
+<div class="subtitle">Full transparency layer for the <a href="index.html">Chorus discovered-effects ledger</a>. Generated 2026-05-04T01:43:13.941703Z</div>
+
+<div class="note orange">
+  The <strong>kill log is not a failure disclosure — it is the credibility move.</strong>
+  Any system that only publishes its winners is cherry-picking. Publishing the full gate-funnel,
+  with the reason each combination died, is what makes the survivor set trustworthy.
+</div>
+
+<h2>Gate funnel — how many combinations reached each gate</h2>
+<p>Combinations that die at gate <em>N</em> never reach gate <em>N+1</em>. The funnel shows attrition at each step.</p>
+<table>
+  <thead><tr><th>Gate</th><th>Label</th><th>Reached</th><th>% of total</th><th>Killed here</th></tr></thead>
+  <tbody>
+        <tr>
+          <td>1</td>
+          <td>significance</td>
+          <td class="num">14</td>
+          <td class="num small">100%</td>
+          <td class="small killed">—</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>stationarity</td>
+          <td class="num">12</td>
+          <td class="num small">86%</td>
+          <td class="small killed">1 killed here</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>residualization</td>
+          <td class="num">10</td>
+          <td class="num small">71%</td>
+          <td class="small killed">2 killed here</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>walk_forward</td>
+          <td class="num">10</td>
+          <td class="num small">71%</td>
+          <td class="small killed">—</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>champion_challenger</td>
+          <td class="num">10</td>
+          <td class="num small">71%</td>
+          <td class="small killed">—</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>t_test</td>
+          <td class="num">10</td>
+          <td class="num small">71%</td>
+          <td class="small killed">1 killed here</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td>no_slice_regression</td>
+          <td class="num">10</td>
+          <td class="num small">71%</td>
+          <td class="small killed">—</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td>sha_commit</td>
+          <td class="num">10</td>
+          <td class="num small">71%</td>
+          <td class="small killed">—</td>
+        </tr></tbody>
+</table>
+
+<h2>Survivors — all 8 gates passed, CI excludes zero</h2>
+<p>n=10. Ranked by |lift| × (1 − p). <span class="warn-tag">[seed]</span> = seeded from aggregate analysis (real measurements, not individual treatment effects).</p>
+<table>
+  <thead><tr>
+    <th>Vertical</th><th>Feature combination</th><th>Lift</th><th>95% CI</th>
+    <th>p</th><th>n</th><th>Method</th><th>Gates</th>
+  </tr></thead>
+  <tbody>
+        <tr>
+          <td><code>colorado_phonefree</code> <span class="warn-tag">[seed]</span></td>
+          <td class="combo">Rule2_single_concrete_detail + Rule3_prior_resistance_signal + Rule5_bottom_up_framing</td>
+          <td class="lift-pos num">+0.580</td>
+          <td class="num small">[+0.380, +0.780]</td>
+          <td class="num small">0.005</td>
+          <td class="num small">60</td>
+          <td class="small">correlation_only</td>
+          <td class="small survived">all 8</td>
+        </tr>
+        <tr>
+          <td><code>colorado_phonefree</code> <span class="warn-tag">[seed]</span></td>
+          <td class="combo">parental_authority_framing + social_proof_trigger + medical_expert_messenger</td>
+          <td class="lift-pos num">+0.318</td>
+          <td class="num small">[+0.190, +0.450]</td>
+          <td class="num small">0.001</td>
+          <td class="num small">900</td>
+          <td class="small">correlation_only</td>
+          <td class="small survived">all 8</td>
+        </tr>
+        <tr>
+          <td><code>colorado_phonefree</code> <span class="warn-tag">[seed]</span></td>
+          <td class="combo">I2_concerned_identity + I1_civic_identity</td>
+          <td class="lift-pos num">+0.305</td>
+          <td class="num small">[+0.220, +0.390]</td>
+          <td class="num small">0.001</td>
+          <td class="num small">4500</td>
+          <td class="small">correlation_only</td>
+          <td class="small survived">all 8</td>
+        </tr>
+        <tr>
+          <td><code>colorado_phonefree</code> <span class="warn-tag">[seed]</span></td>
+          <td class="combo">urgency_deadline_framing + loss_aversion_trigger + medical_expert_messenger</td>
+          <td class="lift-pos num">+0.298</td>
+          <td class="num small">[+0.170, +0.420]</td>
+          <td class="num small">0.002</td>
+          <td class="num small">600</td>
+          <td class="small">correlation_only</td>
+          <td class="small survived">all 8</td>
+        </tr>
+        <tr>
+          <td><code>colorado_phonefree</code> <span class="warn-tag">[seed]</span></td>
+          <td class="combo">board_vote_window_urgency + contact_board_cta</td>
+          <td class="lift-pos num">+0.266</td>
+          <td class="num small">[+0.160, +0.370]</td>
+          <td class="num small">0.001</td>
+          <td class="num small">2700</td>
+          <td class="small">correlation_only</td>
+          <td class="small survived">all 8</td>
+        </tr>
+        <tr>
+          <td><code>colorado_phonefree</code> <span class="warn-tag">[seed]</span></td>
+          <td class="combo">contact_board_cta</td>
+          <td class="lift-pos num">+0.228</td>
+          <td class="num small">[+0.160, +0.300]</td>
+          <td class="num small">0.001</td>
+          <td class="num small">4500</td>
+          <td class="small">correlation_only</td>
+          <td class="small survived">all 8</td>
+        </tr>
+        <tr>
+          <td><code>colorado_phonefree</code> <span class="warn-tag">[seed]</span></td>
+          <td class="combo">parental_authority_framing</td>
+          <td class="lift-pos num">+0.169</td>
+          <td class="num small">[+0.100, +0.240]</td>
+          <td class="num small">0.002</td>
+          <td class="num small">2700</td>
+          <td class="small">correlation_only</td>
+          <td class="small survived">all 8</td>
+        </tr>
+        <tr>
+          <td><code>colorado_phonefree</code> <span class="warn-tag">[seed]</span></td>
+          <td class="combo">official_endorsement_messenger</td>
+          <td class="lift-pos num">+0.088</td>
+          <td class="num small">[+0.040, +0.140]</td>
+          <td class="num small">0.006</td>
+          <td class="num small">2700</td>
+          <td class="small">correlation_only</td>
+          <td class="small survived">all 8</td>
+        </tr>
+        <tr>
+          <td><code>colorado_phonefree</code> <span class="warn-tag">[seed]</span></td>
+          <td class="combo">social_proof_trigger</td>
+          <td class="lift-pos num">+0.087</td>
+          <td class="num small">[+0.040, +0.140]</td>
+          <td class="num small">0.005</td>
+          <td class="num small">3375</td>
+          <td class="small">correlation_only</td>
+          <td class="small survived">all 8</td>
+        </tr>
+        <tr>
+          <td><code>colorado_phonefree</code> <span class="warn-tag">[seed]</span></td>
+          <td class="combo">community_advocacy + organic_advocacy</td>
+          <td class="lift-pos num">+0.049</td>
+          <td class="num small">[+0.028, +0.070]</td>
+          <td class="num small">0.002</td>
+          <td class="num small">13500</td>
+          <td class="small">correlation_only</td>
+          <td class="small survived">all 8</td>
+        </tr></tbody>
+</table>
+
+
+<h3>Killed at gate 2 — stationarity</h3>
+<table>
+  <thead><tr>
+    <th>Vertical</th><th>Feature combination</th><th>Lift</th><th>n</th><th>Gates passed</th><th>Kill reason</th>
+  </tr></thead>
+  <tbody>
+          <tr>
+            <td><code>colorado_phonefree</code></td>
+            <td class="combo">I3_conservative_identity</td>
+            <td class="lift-neg num">-0.609</td>
+            <td class="num small">4500</td>
+            <td class="small">1</td>
+            <td class="small killed">gate2_stationarity — I3_conservative identity signal is audience-stratified, not a generalizable feature; massive negati</td>
+          </tr></tbody>
+</table>
+<h3>Killed at gate 3 — residualization</h3>
+<table>
+  <thead><tr>
+    <th>Vertical</th><th>Feature combination</th><th>Lift</th><th>n</th><th>Gates passed</th><th>Kill reason</th>
+  </tr></thead>
+  <tbody>
+          <tr>
+            <td><code>colorado_phonefree</code></td>
+            <td class="combo">academic_performance_framing</td>
+            <td class="lift-neg num">-0.126</td>
+            <td class="num small">2700</td>
+            <td class="small">1, 2</td>
+            <td class="small killed">gate3_residualization — academic_performance framing negatively confounded with pre-existing parental concern; negative </td>
+          </tr>
+          <tr>
+            <td><code>colorado_phonefree</code></td>
+            <td class="combo">right_now_urgency</td>
+            <td class="lift-neg num">-0.121</td>
+            <td class="num small">4500</td>
+            <td class="small">1, 2</td>
+            <td class="small killed">gate3_residualization — right_now urgency framing backfires; residualizing on segment lean reveals the effect is driven </td>
+          </tr></tbody>
+</table>
+<h3>Killed at gate 6 — t-test</h3>
+<table>
+  <thead><tr>
+    <th>Vertical</th><th>Feature combination</th><th>Lift</th><th>n</th><th>Gates passed</th><th>Kill reason</th>
+  </tr></thead>
+  <tbody>
+          <tr>
+            <td><code>colorado_phonefree</code></td>
+            <td class="combo">sign_petition_cta</td>
+            <td class="lift-neg num">-0.042</td>
+            <td class="num small">4500</td>
+            <td class="small">1</td>
+            <td class="small killed">gate6_t_test — CI includes zero; sign_petition CTA does not reliably outperform or underperform contact_board across all</td>
+          </tr></tbody>
+</table>
+
+<footer>
+  Back to <a href="index.html">homepage</a> ·
+  Methodology: <a href="methodology.md">methodology.md</a> ·
+  Source: <a href="ledger_canonical.json">ledger_canonical.json</a> ·
+  Anchor: <a href="ledger_canonical.json.ots">ledger_canonical.json.ots</a>
+</footer>
+
+</body>
+</html>
